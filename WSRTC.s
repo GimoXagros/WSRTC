@@ -293,6 +293,9 @@ fixupSecond:
 	b outOfData
 writeConfiguration:
 	ldrb r3,[rtcptr,#rtcConfiguration]
+	and r1,r1,#0x6A				;@ Only 24-hour and interrupt mode bits are writable.
+	and r2,r3,#0x80				;@ The power-loss flag is read-only.
+	orr r1,r1,r2
 	strb r1,[rtcptr,#rtcConfiguration]
 	mov r2,#0xFF
 	strb r2,[rtcptr,#rtcData]
